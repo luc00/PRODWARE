@@ -8,10 +8,10 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'soluzioni', label: 'Soluzioni' },
-  { id: 'prodintelligence', label: 'ProdIntelligence' },
+  { id: 'servizi', label: 'Servizi' },
+  { id: 'ai-piattaforma', label: 'AI e Piattaforma' },
   { id: 'prezzi', label: 'Prezzi' },
-  { id: 'azienda', label: 'Azienda' },
+  { id: 'contratti-team', label: 'Contratti e Team' },
 ];
 
 export function Navbar({ activeSection, onPrimaryAction }: NavbarProps) {
@@ -32,12 +32,12 @@ export function Navbar({ activeSection, onPrimaryAction }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-neutral-200">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
         <a
           href="#inizio"
           aria-label="ProdWare — Torna all'inizio"
-          className="inline-flex items-center shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+          className="inline-flex items-center shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#09090B]"
         >
           <img
             src={LOGO_BACKGROUND_PATH}
@@ -57,14 +57,14 @@ export function Navbar({ activeSection, onPrimaryAction }: NavbarProps) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] ${
-                  isActive ? 'text-[#0A0A0A]' : 'text-neutral-500 hover:text-[#0A0A0A]'
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#09090B] ${
+                  isActive ? 'text-[#09090B]' : 'text-neutral-500 hover:text-[#09090B]'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-px bg-[#0A0A0A] transition-transform duration-200 origin-left ${
+                  className={`absolute left-0 right-0 -bottom-0.5 h-px bg-[#09090B] transition-transform duration-200 origin-left ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -77,7 +77,7 @@ export function Navbar({ activeSection, onPrimaryAction }: NavbarProps) {
           <button
             type="button"
             onClick={onPrimaryAction}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-medium tracking-wide bg-[#0A0A0A] text-white hover:bg-neutral-800 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-medium tracking-wide bg-[#09090B] text-white hover:bg-neutral-800 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#09090B]"
           >
             Attiva o Richiedi
           </button>
@@ -87,7 +87,7 @@ export function Navbar({ activeSection, onPrimaryAction }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#0A0A0A] border border-neutral-200 hover:bg-neutral-100 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#09090B] border border-neutral-200 hover:bg-neutral-100 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#09090B]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -104,7 +104,7 @@ export function Navbar({ activeSection, onPrimaryAction }: NavbarProps) {
               key={item.id}
               href={`#${item.id}`}
               onClick={handleLinkClick}
-              className="flex items-center justify-between py-3 text-base font-medium text-[#0A0A0A] border-b border-neutral-100"
+              className="flex items-center justify-between py-3 text-base font-medium text-[#09090B] border-b border-neutral-100"
             >
               <span>{item.label}</span>
               <span className="text-xs text-neutral-400">Vai</span>
@@ -117,7 +117,7 @@ export function Navbar({ activeSection, onPrimaryAction }: NavbarProps) {
                 setMobileOpen(false);
                 onPrimaryAction();
               }}
-              className="w-full py-3 px-4 text-sm font-medium bg-[#0A0A0A] text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 text-sm font-medium bg-[#09090B] text-white hover:bg-neutral-800 transition-colors cursor-pointer"
             >
               Attiva o Richiedi
             </button>

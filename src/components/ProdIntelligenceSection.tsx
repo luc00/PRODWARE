@@ -1,6 +1,11 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { useState } from 'react';
-import { PROMPT_PRESETS, type PromptPreset } from '../data/prodwareData';
+import {
+  AI_CAPABILITIES,
+  PROMPT_PRESETS,
+  RESPONSIBLE_AI_PILLARS,
+  type PromptPreset,
+} from '../data/prodwareData';
 import { synthesizeBlueprintFromPrompt } from '../utils/commerce';
 
 interface ProdIntelligenceSectionProps {
@@ -27,34 +32,34 @@ export function ProdIntelligenceSection({
 
   return (
     <section
-      id="prodintelligence"
-      className="scroll-mt-16 bg-[#0A0A0A] text-white border-b border-neutral-800"
+      id="ai-piattaforma"
+      className="scroll-mt-16 bg-[#09090B] text-white border-b border-neutral-800 architectural-grid-dark"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <p className="text-xs text-neutral-400 tracking-wide mb-3">
-              Piattaforma Proprietaria Prompt-to-Software
+              Piattaforma Proprietaria · Modulo D & E
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.08] tracking-tight text-white text-balance">
-              ProdIntelligence trasforma una descrizione in italiano in software pronto.
+              ProdIntelligence e AI integrata nei flussi di lavoro reali.
             </h2>
             <p className="mt-5 text-base text-neutral-300 leading-relaxed tracking-[0.005em]">
-              Alimentata da modelli linguistici avanzati tra cui Claude di Anthropic, progetta
-              l’architettura e genera il codice applicativo partendo da un semplice prompt testuale.
-              Pensata per chi non scrive una riga di codice.
+              Con ProdIntelligence trasformi una descrizione in italiano nell’architettura e nel
+              codice del tuo gestionale. In parallelo, progettiamo chatbot aziendali e assistenti
+              documentali con pieno controllo di costi, privacy e AI Act.
             </p>
 
             <div className="mt-8 pt-8 border-t border-neutral-800 space-y-4">
               <div className="flex items-baseline justify-between">
-                <span className="text-sm text-neutral-400">Accesso piattaforma</span>
+                <span className="text-sm text-neutral-400">Abbonamento SaaS</span>
                 <span className="font-mono text-2xl font-medium text-white tabular-nums">
                   19,99 € <span className="text-xs text-neutral-400 font-sans">/ mese</span>
                 </span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-sm text-neutral-400">Proprietà codice</span>
-                <span className="text-sm text-white">Acquisto una tantum disponibile</span>
+                <span className="text-sm text-neutral-400">Codice sorgente</span>
+                <span className="text-sm text-white">Cessione una tantum (Opzione 1)</span>
               </div>
             </div>
 
@@ -62,7 +67,7 @@ export function ProdIntelligenceSection({
               <button
                 type="button"
                 onClick={() => onSelectMonthly(blueprint.architectureTitle)}
-                className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium bg-white text-[#0A0A0A] hover:bg-neutral-200 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium bg-white text-[#09090B] hover:bg-neutral-200 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Abbonati a 19,99 €/mese</span>
                 <ArrowRight className="w-4 h-4" />
@@ -78,7 +83,7 @@ export function ProdIntelligenceSection({
             </div>
           </div>
 
-          <div className="lg:col-span-7 border border-neutral-800 bg-[#111111]">
+          <div className="lg:col-span-7 border border-neutral-800 bg-[#111113]">
             <div className="px-5 py-4 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs font-medium text-neutral-300">
                 Simulatore di progettazione da prompt
@@ -93,7 +98,7 @@ export function ProdIntelligenceSection({
                       onClick={() => handlePresetClick(preset)}
                       className={`px-3 py-1.5 text-xs transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer border ${
                         isCurrent
-                          ? 'bg-white text-[#0A0A0A] border-white font-medium'
+                          ? 'bg-white text-[#09090B] border-white font-medium'
                           : 'bg-transparent text-neutral-400 border-neutral-800 hover:border-neutral-600 hover:text-white'
                       }`}
                     >
@@ -109,7 +114,7 @@ export function ProdIntelligenceSection({
                 htmlFor="prodintelligence-prompt"
                 className="block text-xs text-neutral-400 mb-2"
               >
-                Descrivi il software che vuoi realizzare
+                Descrivi il software o l’assistente AI che vuoi realizzare
               </label>
               <textarea
                 id="prodintelligence-prompt"
@@ -117,7 +122,7 @@ export function ProdIntelligenceSection({
                 value={promptInput}
                 onChange={(e) => setPromptInput(e.target.value)}
                 placeholder="Es. Gestionale per prenotazioni clienti, scadenze contratti e invio conferme..."
-                className="w-full bg-[#0A0A0A] border border-neutral-800 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors"
+                className="w-full bg-[#09090B] border border-neutral-800 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white transition-colors"
               />
               <div className="mt-3 flex items-center justify-between gap-4">
                 <span className="text-xs text-neutral-500">
@@ -125,7 +130,7 @@ export function ProdIntelligenceSection({
                 </span>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-medium bg-white text-[#0A0A0A] hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium bg-white text-[#09090B] hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Genera architettura
                 </button>
@@ -169,6 +174,49 @@ export function ProdIntelligenceSection({
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 pt-14 border-t border-neutral-800 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="text-xs text-neutral-400 mb-3">Intelligenza Artificiale Operativa</p>
+            <h3 className="font-editorial text-2xl sm:text-3xl leading-[1.12] tracking-tight text-white">
+              Sei applicazioni pratiche per azienda e assistenza clienti.
+            </h3>
+            <ul className="mt-6 border-t border-neutral-800 divide-y divide-neutral-800">
+              {AI_CAPABILITIES.map((cap, index) => (
+                <li key={cap} className="py-3.5 flex items-baseline gap-4 text-sm text-neutral-200">
+                  <span className="font-mono text-xs text-neutral-500 tabular-nums shrink-0">
+                    0{index + 1}
+                  </span>
+                  <span>{cap}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="flex items-baseline justify-between gap-4 mb-5">
+              <p className="text-xs text-neutral-400">
+                Governance e AI Responsabile <span aria-hidden="true">·</span> Modulo E & Reg. UE
+                2024/1689
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-neutral-800 border border-neutral-800">
+              {RESPONSIBLE_AI_PILLARS.map((pillar, index) => (
+                <div key={pillar.title} className="bg-[#0F0F12] p-6 flex flex-col justify-between gap-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h4 className="text-base font-medium text-white tracking-tight">
+                      {pillar.title}
+                    </h4>
+                    <span className="font-mono text-xs text-neutral-500 tabular-nums">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <p className="text-sm text-neutral-300 leading-relaxed">{pillar.description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

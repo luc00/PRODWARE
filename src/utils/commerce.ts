@@ -1,7 +1,12 @@
 import { PROMPT_PRESETS, type OfferPlan, type PromptPreset } from '../data/prodwareData';
 
+export type CustomerType = 'b2b' | 'b2c';
+export type IpOption = 'cessione' | 'licenza';
+
 export interface OrderFormInput {
+  customerType: CustomerType;
   planId: OfferPlan['id'];
+  ipOption: IpOption;
   fullName: string;
   companyName: string;
   email: string;
@@ -69,27 +74,76 @@ export function validateOrderForm(input: OrderFormInput): ValidationErrors {
   const errors: ValidationErrors = {};
 
   if (input.fullName.trim().length < 2) {
-    errors.fullName = 'Inserisci nome e cognome del referente.';
+    errors.fullName =
+      input.customerType === 'b2b'
+        ? 'Inserisci nome e cognome del referente.'
+        : 'Inserisci il tuo nome e cognome.';
   }
 
-  if (input.companyName.trim().length < 2) {
-    errors.companyName = 'Inserisci la ragione sociale o il nome dello studio.';
+  if (input.customerType === 'b2b' && input.companyName.trim().length < 2) {
+    errors.companyName = 'Inserisci la ragione sociale o lo studio professionale.';
   }
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   if (!emailPattern.test(input.email.trim())) {
-    errors.email = 'Inserisci un indirizzo email aziendale valido.';
+    errors.email = 'Inserisci un indirizzo email valido.';
   }
 
   if (input.planId === 'custom-b2b' && input.selectedServices.length === 0) {
-    errors.selectedServices = 'Seleziona almeno un servizio da includere nella richiesta.';
+    errors.selectedServices = 'Seleziona almeno una delle 9 aree di servizio da includere.';
   }
 
   if (!input.acceptedTerms) {
-    errors.acceptedTerms = 'Conferma la presa visione dell’informativa privacy.';
+    errors.acceptedTerms = 'Conferma la presa visione dell’informativa privacy (Allegato 3).';
   }
 
   return errors;
+}
+
+export function getApplicableContractModules(
+  planId: OfferPlan['id'],
+  customerType: CustomerType,
+  selectedServices: string[]
+): string[] {
+  const modules = new Set<string>(['A (Quadro)', 'I (DPA)', 'L (Privacy)']);
+
+  if (planId === 'prodintelligence-monthly') {
+    modules.add('D (SaaS)');
+    modules.add('E (AI)');
+    modules.add('J (SLA)');
+  } else if (planId === 'prodintelligence-buyout') {
+    modules.add('B (Sviluppo)');
+    modules.add('C (Licenza/Cessione)');
+  } else {
+    selectedServices.forEach((svc) => {
+      if (svc === 'software-dev' || svc === 'erp-custom' || svc === 'digital-invoicing' || svc === 'process-automation') {
+        modules.add('B (Sviluppo)');
+      }
+      if (svc === 'ai-solutions') {
+        modules.add('E (AI)');
+      }
+      if (svc === 'web-ecommerce') {
+        modules.add('F (Web/E-commerce)');
+      }
+      if (svc === 'it-consulting') {
+        modules.add('G (Consulenza)');
+      }
+      if (svc === 'saas-subscription') {
+        modules.add('D (SaaS)');
+        modules.add('J (SLA)');
+      }
+      if (svc === 'support-maintenance') {
+        modules.add('H (Assistenza)');
+        modules.add('J (SLA)');
+      }
+    });
+  }
+
+  if (customerType === 'b2c') {
+    modules.add('K (Tutela Consumatori D.Lgs. 206/2005)');
+  }
+
+  return Array.from(modules);
 }
 
 export function synthesizeBlueprintFromPrompt(rawPrompt: string): PromptPreset {
@@ -132,6 +186,7 @@ export function synthesizeBlueprintFromPrompt(rawPrompt: string): PromptPreset {
     lower.includes('document') ||
     lower.includes('listin') ||
     /\bia\b/.test(lower) ||
+    /\bai\b/.test(lower) ||
     lower.includes('intelligenza artificiale')
   ) {
     return {
@@ -156,22 +211,28 @@ export function synthesizeBlueprintFromPrompt(rawPrompt: string): PromptPreset {
     architectureTitle: 'Applicativo Gestionale Su Misura',
     modules: [
       'Pannello operativo strutturato sulle regole descritte nel prompt',
-      'Gestione anagrafiche, stati di avanzamento ed esportazione dati',
-      'Controllo accessi multi-utente e registro storico delle modifiche',
+      'Gestione anagrafiche, esportazione CSV/JSON/SQL e controllo accessi',
+      'Registro storico modifiche, collaudo e copertura SLA',
     ],
     dataModel: inferredEntities.slice(0, 4),
     securityNote:
-      'Codice generato pronto per hosting dedicato o riscatto integrale una tantum',
+      'Conforme al contratto quadro ProdWare (Cessione Opzione 1 o SaaS Modulo D)',
   };
 }
 
-export function generateOrderReference(planId: OfferPlan['id'], seedDate: Date = new Date()): string {
+export function generateOrderReference(
+  planId: OfferPlan['id'],
+  customerType: CustomerType = 'b2b',
+  seedDate: Date = new Date()
+): string {
   const prefix =
     planId === 'prodintelligence-monthly'
-      ? 'PW-PI'
+      ? 'PW-SAAS'
       : planId === 'prodintelligence-buyout'
         ? 'PW-CODE'
-        : 'PW-B2B';
+        : customerType === 'b2c'
+          ? 'PW-B2C'
+          : 'PW-B2B';
   const year = seedDate.getFullYear();
   const numericTail = String(seedDate.getTime()).slice(-5);
   return `${prefix}-${year}-${numericTail}`;

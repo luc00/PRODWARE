@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { AboutSection } from './components/AboutSection';
+import { CommercialAndLegalSection } from './components/CommercialAndLegalSection';
+import { CookiePreferencesModal } from './components/CookiePreferencesModal';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
-import { MarketAndRoadmapSection } from './components/MarketAndRoadmapSection';
 import { Navbar } from './components/Navbar';
 import { OrderDrawer } from './components/OrderDrawer';
 import { PricingSection } from './components/PricingSection';
@@ -10,16 +12,19 @@ import { SolutionsSection } from './components/SolutionsSection';
 import { TeamSection } from './components/TeamSection';
 import { VideoModal } from './components/VideoModal';
 import type { OfferPlan } from './data/prodwareData';
+import type { CustomerType } from './utils/commerce';
 
-const SECTION_IDS = ['inizio', 'soluzioni', 'prodintelligence', 'prezzi', 'azienda'];
+const SECTION_IDS = ['inizio', 'servizi', 'ai-piattaforma', 'prezzi', 'contratti-team'];
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('inizio');
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [drawerPlanId, setDrawerPlanId] = useState<OfferPlan['id']>('prodintelligence-monthly');
+  const [drawerCustomerType, setDrawerCustomerType] = useState<CustomerType>('b2b');
   const [drawerServices, setDrawerServices] = useState<string[]>([]);
   const [drawerNote, setDrawerNote] = useState<string>('');
   const [videoOpen, setVideoOpen] = useState<boolean>(false);
+  const [cookieOpen, setCookieOpen] = useState<boolean>(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -32,7 +37,7 @@ export default function App() {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-8% 0px -70% 0px', threshold: [0.05, 0.2, 0.5] }
     );
 
     SECTION_IDS.forEach((id) => {
@@ -46,16 +51,18 @@ export default function App() {
   const openOrderForPlan = (
     planId: OfferPlan['id'],
     services: string[] = [],
-    note: string = ''
+    note: string = '',
+    customerType: CustomerType = 'b2b'
   ) => {
     setDrawerPlanId(planId);
+    setDrawerCustomerType(customerType);
     setDrawerServices(services);
     setDrawerNote(note);
     setDrawerOpen(true);
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0A0A0A]">
+    <div className="min-h-screen flex flex-col bg-white text-[#09090B]">
       <Navbar
         activeSection={activeSection}
         onPrimaryAction={() => openOrderForPlan('prodintelligence-monthly')}
@@ -66,6 +73,8 @@ export default function App() {
           onStartSubscription={() => openOrderForPlan('prodintelligence-monthly')}
           onOpenVideo={() => setVideoOpen(true)}
         />
+
+        <AboutSection />
 
         <SolutionsSection
           onSelectServiceForQuote={(serviceId) => openOrderForPlan('custom-b2b', [serviceId])}
@@ -84,9 +93,29 @@ export default function App() {
           }
         />
 
-        <PricingSection onSelectPlan={(planId) => openOrderForPlan(planId)} />
+        <PricingSection
+          onSelectPlan={(planId, preselectedCustomerType = 'b2b') =>
+            openOrderForPlan(planId, [], '', preselectedCustomerType)
+          }
+        />
 
-        <MarketAndRoadmapSection />
+        <CommercialAndLegalSection
+          onRequestContractConsultation={(moduleCode) =>
+            openOrderForPlan(
+              moduleCode === 'D' ? 'prodintelligence-monthly' : 'custom-b2b',
+              moduleCode === 'E'
+                ? ['ai-solutions']
+                : moduleCode === 'F'
+                  ? ['web-ecommerce']
+                  : moduleCode === 'G'
+                    ? ['it-consulting']
+                    : moduleCode === 'H'
+                      ? ['support-maintenance']
+                      : ['software-dev'],
+              `Richiesta approfondimento e preventivo per Modulo ${moduleCode}.`
+            )
+          }
+        />
 
         <TeamSection />
       </main>
@@ -94,17 +123,21 @@ export default function App() {
       <Footer
         onOpenOrder={() => openOrderForPlan('prodintelligence-monthly')}
         onOpenVideo={() => setVideoOpen(true)}
+        onOpenCookies={() => setCookieOpen(true)}
       />
 
       <OrderDrawer
         isOpen={drawerOpen}
         initialPlanId={drawerPlanId}
+        initialCustomerType={drawerCustomerType}
         initialServiceIds={drawerServices}
         initialNote={drawerNote}
         onClose={() => setDrawerOpen(false)}
       />
 
       <VideoModal isOpen={videoOpen} onClose={() => setVideoOpen(false)} />
+
+      <CookiePreferencesModal isOpen={cookieOpen} onClose={() => setCookieOpen(false)} />
     </div>
   );
 }

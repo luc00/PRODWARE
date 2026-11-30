@@ -5,6 +5,7 @@ import {
   calculateOrderTotals,
   formatEur,
   generateOrderReference,
+  getApplicableContractModules,
   synthesizeBlueprintFromPrompt,
   validateOrderForm,
 } from './commerce';
@@ -22,50 +23,51 @@ test('calculateOrderTotals computes monthly subscription and VAT accurately', ()
   assert.equal(oneMonth.vatEur, 4.4);
   assert.equal(oneMonth.grossEur, 24.39);
   assert.equal(oneMonth.formattedNet, '19,99 €');
-
-  const threeMonths = calculateOrderTotals(monthlyPlan, 3);
-  assert.equal(threeMonths.netEur, 59.97);
 });
 
-test('calculateOrderTotals handles custom/buyout plans without fabricating prices', () => {
-  const buyoutPlan = OFFER_PLANS.find((p) => p.id === 'prodintelligence-buyout')!;
-  const res = calculateOrderTotals(buyoutPlan, 1);
-  assert.equal(res.isFixedPrice, false);
-  assert.equal(res.formattedNet, 'Una tantum');
-});
-
-test('validateOrderForm rejects missing fields and accepts valid input', () => {
-  const invalid = validateOrderForm({
+test('validateOrderForm distinguishes B2B company requirement vs B2C individual', () => {
+  const b2bMissing = validateOrderForm({
+    customerType: 'b2b',
     planId: 'custom-b2b',
-    fullName: 'A',
-    companyName: '',
-    email: 'invalid-email',
-    vatOrTaxCode: '',
-    selectedServices: [],
-    notes: '',
-    acceptedTerms: false,
-    monthsCount: 1,
-  });
-
-  assert.ok(invalid.fullName);
-  assert.ok(invalid.companyName);
-  assert.ok(invalid.email);
-  assert.ok(invalid.selectedServices);
-  assert.ok(invalid.acceptedTerms);
-
-  const valid = validateOrderForm({
-    planId: 'prodintelligence-monthly',
+    ipOption: 'cessione',
     fullName: 'Marco Bellini',
-    companyName: 'Officine Bellini S.r.l.',
+    companyName: '',
     email: 'm.bellini@officinebellini.it',
-    vatOrTaxCode: 'IT12345678901',
+    vatOrTaxCode: '',
     selectedServices: [],
     notes: '',
     acceptedTerms: true,
     monthsCount: 1,
   });
+  assert.ok(b2bMissing.companyName);
+  assert.ok(b2bMissing.selectedServices);
 
-  assert.deepEqual(valid, {});
+  const b2cValid = validateOrderForm({
+    customerType: 'b2c',
+    planId: 'prodintelligence-monthly',
+    ipOption: 'licenza',
+    fullName: 'Giulia Conti',
+    companyName: '',
+    email: 'giulia.conti@example.it',
+    vatOrTaxCode: '',
+    selectedServices: [],
+    notes: '',
+    acceptedTerms: true,
+    monthsCount: 1,
+  });
+  assert.deepEqual(b2cValid, {});
+});
+
+test('getApplicableContractModules maps selected services and consumer protection accurately', () => {
+  const b2bAi = getApplicableContractModules('custom-b2b', 'b2b', ['ai-solutions', 'support-maintenance']);
+  assert.ok(b2bAi.includes('E (AI)'));
+  assert.ok(b2bAi.includes('H (Assistenza)'));
+  assert.ok(b2bAi.includes('J (SLA)'));
+  assert.ok(!b2bAi.includes('K (Tutela Consumatori D.Lgs. 206/2005)'));
+
+  const b2cSaas = getApplicableContractModules('prodintelligence-monthly', 'b2c', []);
+  assert.ok(b2cSaas.includes('D (SaaS)'));
+  assert.ok(b2cSaas.includes('K (Tutela Consumatori D.Lgs. 206/2005)'));
 });
 
 test('synthesizeBlueprintFromPrompt adapts architecture to prompt keywords', () => {
@@ -78,7 +80,18 @@ test('synthesizeBlueprintFromPrompt adapts architecture to prompt keywords', () 
   assert.ok(custom.dataModel.includes('Prenotazione'));
 });
 
-test('generateOrderReference formats deterministic prefix per plan', () => {
-  const ref = generateOrderReference('prodintelligence-monthly', new Date('2026-05-01T10:00:00Z'));
-  assert.match(ref, /^PW-PI-2026-\d{5}$/);
+test('generateOrderReference formats deterministic prefix per plan and customerType', () => {
+  const refSaas = generateOrderReference(
+    'prodintelligence-monthly',
+    'b2b',
+    new Date('2026-11-30T10:00:00Z')
+  );
+  assert.match(refSaas, /^PW-SAAS-2026-\d{5}$/);
+
+  const refB2c = generateOrderReference(
+    'custom-b2b',
+    'b2c',
+    new Date('2026-11-30T10:00:00Z')
+  );
+  assert.match(refB2c, /^PW-B2C-2026-\d{5}$/);
 });

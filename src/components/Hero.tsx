@@ -1,5 +1,9 @@
-import { ArrowRight, Play } from 'lucide-react';
-import { PILLARS } from '../data/prodwareData';
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import {
+  CONTRACT_PDF_PATH,
+  KEY_FACTS,
+  PRESENTATION_PDF_PATH,
+} from '../data/prodwareData';
 
 interface HeroProps {
   onStartSubscription: () => void;
@@ -8,86 +12,118 @@ interface HeroProps {
 
 export function Hero({ onStartSubscription, onOpenVideo }: HeroProps) {
   return (
-    <section id="inizio" className="scroll-mt-16 border-b border-neutral-200 bg-white">
+    <section
+      id="inizio"
+      className="scroll-mt-16 border-b border-neutral-200 bg-white architectural-grid"
+    >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-14 md:pt-24 md:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end">
-          <div className="lg:col-span-8">
-            <p className="text-xs sm:text-sm text-neutral-500 tracking-wide mb-6">
-              Fondata nel 2026 <span aria-hidden="true">·</span> Soluzioni B2B e Piattaforma IA
-            </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-stretch">
+          <div className="lg:col-span-8 flex flex-col justify-between">
+            <div>
+              <p className="text-xs sm:text-sm text-neutral-500 tracking-wide mb-6">
+                Software house <span aria-hidden="true">·</span> Sviluppo software{' '}
+                <span aria-hidden="true">·</span> Intelligenza artificiale{' '}
+                <span aria-hidden="true">·</span> Automazione
+              </p>
 
-            <h1 className="font-editorial text-[clamp(2.65rem,5.2vw,4.75rem)] leading-[1.03] tracking-tight text-[#0A0A0A] text-balance">
-              Technology that works for you.
-            </h1>
+              <h1 className="font-editorial text-[clamp(2.75rem,5.6vw,4.9rem)] leading-[1.02] tracking-tight text-[#09090B] text-balance">
+                Technology. Intelligence. Solutions.
+              </h1>
 
-            <p className="mt-7 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
-              Diamo forma alle tue idee attraverso la tecnologia. Progettiamo software gestionali
-              costruiti sulle procedure reali della tua impresa e mettiamo l’intelligenza artificiale
-              alla portata di chiunque con ProdIntelligence.
-            </p>
+              <p className="mt-7 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
+                Progettiamo e sviluppiamo software su misura, automazione dei processi e
+                soluzioni di intelligenza artificiale per privati, professionisti e imprese,
+                accompagnandoti con un solo partner dall’analisi alla manutenzione continua.
+              </p>
+            </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onStartSubscription}
-                className="inline-flex items-center gap-3 px-6 py-3.5 text-sm font-medium bg-[#0A0A0A] text-white hover:bg-neutral-800 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                className="inline-flex items-center gap-3 px-6 py-3.5 text-sm font-medium bg-[#09090B] text-white hover:bg-neutral-800 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#09090B]"
               >
                 <span>Attiva ProdIntelligence — 19,99 €/mese</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <a
-                href="#soluzioni"
-                className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-medium text-[#0A0A0A] border border-neutral-300 hover:border-[#0A0A0A] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                href="#servizi"
+                className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-medium text-[#09090B] bg-white border border-neutral-300 hover:border-[#09090B] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#09090B]"
               >
-                Esplora i Servizi B2B
+                Esplora le 9 aree di servizio
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-neutral-200 pt-8 lg:pt-0 lg:pl-8">
-            <p className="text-xs text-neutral-500 mb-3">In sintesi</p>
-            <dl className="space-y-4">
-              <div className="flex items-baseline justify-between border-b border-neutral-100 pb-3">
-                <dt className="text-sm text-neutral-600">ProdIntelligence</dt>
-                <dd className="font-mono text-sm font-medium text-[#0A0A0A] tabular-nums">
-                  19,99 € / mese
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between border-b border-neutral-100 pb-3">
-                <dt className="text-sm text-neutral-600">Codice sorgente</dt>
-                <dd className="text-sm font-medium text-[#0A0A0A]">Riscatto una tantum</dd>
-              </div>
-              <div className="flex items-baseline justify-between border-b border-neutral-100 pb-3">
-                <dt className="text-sm text-neutral-600">Cloud Chatbot IA</dt>
-                <dd className="text-sm font-medium text-[#0A0A0A]">Dedicato al cliente</dd>
-              </div>
-            </dl>
-            <button
-              type="button"
-              onClick={onOpenVideo}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#0A0A0A] hover:text-neutral-600 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span className="underline underline-offset-4 decoration-neutral-300 hover:decoration-[#0A0A0A]">
-                Guarda il video di presentazione
-              </span>
-            </button>
+          <div className="lg:col-span-4 bg-white border border-neutral-200 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-medium text-neutral-500 mb-4">Sintesi e Documenti</p>
+              <dl className="space-y-3.5">
+                <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3">
+                  <dt className="text-sm text-neutral-600">ProdIntelligence</dt>
+                  <dd className="font-mono text-sm font-medium text-[#09090B] tabular-nums whitespace-nowrap">
+                    19,99 € / mese
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3">
+                  <dt className="text-sm text-neutral-600">Proprietà codice</dt>
+                  <dd className="text-sm font-medium text-[#09090B] text-right">
+                    Cessione o Licenza
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3">
+                  <dt className="text-sm text-neutral-600">Tutela</dt>
+                  <dd className="text-sm font-medium text-[#09090B] text-right">
+                    B2B & B2C · Moduli A–L
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="mt-6 pt-5 border-t border-neutral-200 space-y-3">
+              <button
+                type="button"
+                onClick={onOpenVideo}
+                className="w-full inline-flex items-center justify-between text-sm font-medium text-[#09090B] hover:text-neutral-600 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#09090B]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Guarda il video aziendale</span>
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-400" />
+              </button>
+
+              <a
+                href={PRESENTATION_PDF_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-between text-sm text-neutral-600 hover:text-[#09090B] transition-colors duration-150"
+              >
+                <span>Presentazione ufficiale (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
+              </a>
+
+              <a
+                href={CONTRACT_PDF_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-between text-sm text-neutral-600 hover:text-[#09090B] transition-colors duration-150"
+              >
+                <span>Contratto quadro moduli A–L (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="mt-16 pt-10 border-t border-neutral-200 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
-          {PILLARS.map((pillar) => (
-            <div key={pillar.number} className="space-y-2">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-xs text-neutral-400 tabular-nums">
-                  {pillar.number}
-                </span>
-                <h2 className="text-base font-semibold text-[#0A0A0A] tracking-tight">
-                  {pillar.title}
-                </h2>
+        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-neutral-200 border border-neutral-200">
+          {KEY_FACTS.map((fact) => (
+            <div key={fact.label} className="bg-white p-6 sm:p-7 flex flex-col justify-between gap-2">
+              <div className="font-mono text-2xl sm:text-3xl font-medium tracking-tight text-[#09090B] tabular-nums">
+                {fact.value}
               </div>
-              <p className="text-sm text-neutral-600 leading-relaxed">{pillar.description}</p>
+              <p className="text-xs sm:text-sm text-neutral-600 leading-snug">{fact.label}</p>
             </div>
           ))}
         </div>
