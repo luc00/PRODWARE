@@ -2,11 +2,13 @@ import { PROMPT_PRESETS, type OfferPlan, type PromptPreset } from '../data/prodw
 
 export type CustomerType = 'b2b' | 'b2c';
 export type IpOption = 'cessione' | 'licenza';
+export type BuyoutPaymentMode = 'pagamento_unico' | 'rateizzato';
 
 export interface OrderFormInput {
   customerType: CustomerType;
   planId: OfferPlan['id'];
   ipOption: IpOption;
+  buyoutPaymentMode?: BuyoutPaymentMode;
   fullName: string;
   companyName: string;
   email: string;
@@ -111,9 +113,11 @@ export function getApplicableContractModules(
     modules.add('D (SaaS)');
     modules.add('E (AI)');
     modules.add('J (SLA)');
+    modules.add('Contratto ProdIntelligence (Art. 1–16)');
   } else if (planId === 'prodintelligence-buyout') {
     modules.add('B (Sviluppo)');
     modules.add('C (Licenza/Cessione)');
+    modules.add('Allegato 3 ProdIntelligence (Acquisizione Autonoma > 100 €)');
   } else {
     selectedServices.forEach((svc) => {
       if (svc === 'software-dev' || svc === 'erp-custom' || svc === 'digital-invoicing' || svc === 'process-automation') {

@@ -1,11 +1,18 @@
 import { ArrowUpRight, Check, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { CONTRACT_PDF_PATH, OFFER_PLANS, SERVICES, type OfferPlan } from '../data/prodwareData';
+import {
+  CONTRACT_PDF_PATH,
+  OFFER_PLANS,
+  PRODINTELLIGENCE_CONTRACT_PDF_PATH,
+  SERVICES,
+  type OfferPlan,
+} from '../data/prodwareData';
 import {
   calculateOrderTotals,
   generateOrderReference,
   getApplicableContractModules,
   validateOrderForm,
+  type BuyoutPaymentMode,
   type CustomerType,
   type IpOption,
   type ValidationErrors,
@@ -42,6 +49,7 @@ export function OrderDrawer({
   const [customerType, setCustomerType] = useState<CustomerType>(initialCustomerType);
   const [planId, setPlanId] = useState<OfferPlan['id']>(initialPlanId);
   const [ipOption, setIpOption] = useState<IpOption>('cessione');
+  const [buyoutPaymentMode, setBuyoutPaymentMode] = useState<BuyoutPaymentMode>('pagamento_unico');
   const [monthsCount, setMonthsCount] = useState<number>(1);
   const [selectedServices, setSelectedServices] = useState<string[]>(initialServiceIds);
   const [fullName, setFullName] = useState('');
@@ -102,6 +110,7 @@ export function OrderDrawer({
       customerType,
       planId,
       ipOption,
+      buyoutPaymentMode,
       fullName,
       companyName,
       email,
@@ -334,6 +343,48 @@ export function OrderDrawer({
                       Totale {totals.formattedGross}
                     </span>
                   </div>
+                  <p className="text-[11px] text-neutral-600 leading-relaxed">
+                    Art. 2.3 Contratto ProdIntelligence: il canone cloud (19,99 €/mese) non include la
+                    cessione del codice sorgente, acquisibile separatamente (Allegato 3) con
+                    agevolazione dopo 24 mesi continui.
+                  </p>
+                </div>
+              )}
+
+              {planId === 'prodintelligence-buyout' && (
+                <div className="border border-neutral-200 bg-[#F6F6F4] p-4 space-y-3">
+                  <p className="text-xs font-medium text-[#09090B]">
+                    Modalità acquisizione autonoma (Art. 6 · Allegato 3)
+                  </p>
+                  <div className="grid grid-cols-2 border border-neutral-300 divide-x divide-neutral-300 bg-white">
+                    <button
+                      type="button"
+                      onClick={() => setBuyoutPaymentMode('pagamento_unico')}
+                      className={`py-2 px-3 text-xs font-medium cursor-pointer transition-colors ${
+                        buyoutPaymentMode === 'pagamento_unico'
+                          ? 'bg-[#09090B] text-white'
+                          : 'text-neutral-700 hover:bg-neutral-50'
+                      }`}
+                    >
+                      Pagamento unico (&gt; 100 €)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBuyoutPaymentMode('rateizzato')}
+                      className={`py-2 px-3 text-xs font-medium cursor-pointer transition-colors ${
+                        buyoutPaymentMode === 'rateizzato'
+                          ? 'bg-[#09090B] text-white'
+                          : 'text-neutral-700 hover:bg-neutral-50'
+                      }`}
+                    >
+                      Piano rateizzato
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-neutral-600 leading-relaxed">
+                    {buyoutPaymentMode === 'rateizzato'
+                      ? 'Il canone mensile di 19,99 € resta distinto dalle rate finché l’abbonamento è attivo; consegna al saldo integrale.'
+                      : 'Prezzo minimo commerciale superiore a 100 €; eventuale riduzione per abbonati continui da almeno 24 mesi (Art. 7).'}
+                  </p>
                 </div>
               )}
 
@@ -552,14 +603,23 @@ export function OrderDrawer({
                     {errors.acceptedTerms}
                   </p>
                 )}
-                <div className="mt-2">
+                <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
                   <a
                     href={CONTRACT_PDF_PATH}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs text-neutral-500 hover:text-[#09090B] underline underline-offset-4"
                   >
-                    <span>Consulta il contratto quadro completo (PDF)</span>
+                    <span>Contratto quadro A–L (PDF)</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                  <a
+                    href={PRODINTELLIGENCE_CONTRACT_PDF_PATH}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-neutral-500 hover:text-[#09090B] underline underline-offset-4"
+                  >
+                    <span>Contratto ProdIntelligence (PDF)</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </a>
                 </div>

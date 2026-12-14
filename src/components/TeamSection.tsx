@@ -13,7 +13,8 @@ export function TeamSection() {
             <p className="mt-4 text-sm text-neutral-600 leading-relaxed">
               Ogni progetto ProdWare nasce dall’integrazione diretta tra direzione strategica,
               gestione operativa, design dell’identità (incluso il logo ufficiale) e supervisione
-              legale e amministrativa.
+              legale e amministrativa. I cinque soci indicati nella bozza di Atto Costitutivo e
+              Statuto S.r.l. separano le cariche legali dalle deleghe operative interne (Art. 15).
             </p>
           </div>
 

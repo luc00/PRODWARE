@@ -1,5 +1,10 @@
 import { ArrowUpRight } from 'lucide-react';
-import { CONTRACT_PDF_PATH, PRESENTATION_PDF_PATH } from '../data/prodwareData';
+import {
+  CONTRACT_PDF_PATH,
+  PRESENTATION_PDF_PATH,
+  PRODINTELLIGENCE_CONTRACT_PDF_PATH,
+  STATUTE_DRAFT_PDF_PATH,
+} from '../data/prodwareData';
 
 interface FooterProps {
   onOpenOrder: () => void;
@@ -92,6 +97,28 @@ export function Footer({ onOpenOrder, onOpenVideo, onOpenCookies }: FooterProps)
                   className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                 >
                   <span>Contratto quadro e allegati (PDF)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={PRODINTELLIGENCE_CONTRACT_PDF_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                >
+                  <span>Contratto ProdIntelligence (PDF)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={STATUTE_DRAFT_PDF_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                >
+                  <span>Atto Costitutivo e Statuto S.r.l. (PDF)</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
                 </a>
               </li>

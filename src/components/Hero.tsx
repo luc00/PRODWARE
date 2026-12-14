@@ -3,6 +3,8 @@ import {
   CONTRACT_PDF_PATH,
   KEY_FACTS,
   PRESENTATION_PDF_PATH,
+  PRODINTELLIGENCE_CONTRACT_PDF_PATH,
+  STATUTE_DRAFT_PDF_PATH,
 } from '../data/prodwareData';
 
 interface HeroProps {
@@ -111,6 +113,26 @@ export function Hero({ onStartSubscription, onOpenVideo }: HeroProps) {
                 className="w-full inline-flex items-center justify-between text-sm text-neutral-600 hover:text-[#09090B] transition-colors duration-150"
               >
                 <span>Contratto quadro moduli A–L (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
+              </a>
+
+              <a
+                href={PRODINTELLIGENCE_CONTRACT_PDF_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-between text-sm text-neutral-600 hover:text-[#09090B] transition-colors duration-150"
+              >
+                <span>Contratto ProdIntelligence (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
+              </a>
+
+              <a
+                href={STATUTE_DRAFT_PDF_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-between text-sm text-neutral-600 hover:text-[#09090B] transition-colors duration-150"
+              >
+                <span>Atto e Statuto S.r.l. — bozza (PDF)</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
               </a>
             </div>

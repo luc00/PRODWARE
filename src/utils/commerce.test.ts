@@ -67,7 +67,11 @@ test('getApplicableContractModules maps selected services and consumer protectio
 
   const b2cSaas = getApplicableContractModules('prodintelligence-monthly', 'b2c', []);
   assert.ok(b2cSaas.includes('D (SaaS)'));
+  assert.ok(b2cSaas.includes('Contratto ProdIntelligence (Art. 1–16)'));
   assert.ok(b2cSaas.includes('K (Tutela Consumatori D.Lgs. 206/2005)'));
+
+  const buyout = getApplicableContractModules('prodintelligence-buyout', 'b2b', []);
+  assert.ok(buyout.includes('Allegato 3 ProdIntelligence (Acquisizione Autonoma > 100 €)'));
 });
 
 test('synthesizeBlueprintFromPrompt adapts architecture to prompt keywords', () => {

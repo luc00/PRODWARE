@@ -76,6 +76,12 @@ export const PRESENTATION_PDF_PATH =
 export const CONTRACT_PDF_PATH =
   '/assets/aistudio/ProdWare_Contratto_0544add1.pdf';
 
+export const PRODINTELLIGENCE_CONTRACT_PDF_PATH =
+  '/assets/aistudio/Contratto_ProdIntelligence_ProdWare_bozza_legale_729e5963.pdf';
+
+export const STATUTE_DRAFT_PDF_PATH =
+  '/assets/aistudio/ProdWare_SRL_Atto_Costitutivo_e_Statuto_Bozza_per_notaio_d87bbcd6.pdf';
+
 export const KEY_FACTS = [
   {
     value: '2026',
@@ -381,33 +387,33 @@ export const OFFER_PLANS: OfferPlan[] = [
     billingType: 'monthly',
     monthlyPriceEur: 19.99,
     priceLabel: '19,99 €',
-    billingSublabel: 'al mese · Modulo D',
+    billingSublabel: 'al mese · Cloud SaaS',
     summary:
-      'Accesso diretto alla piattaforma prompt-to-software in abbonamento mensile, con disdetta in qualsiasi momento e conformità Data Act.',
+      'Accesso cloud alla piattaforma prompt-to-software con rinnovo mensile automatico, disdetta semplice prima del rinnovo e recesso online entro 14 giorni (B2C). Il canone non include la cessione del codice.',
     features: [
-      'Generazione architettura e codice da prompt in italiano',
-      'Modelli linguistici avanzati con limiti trasparenti',
-      'Aggiornamenti continui e portabilità dati CSV/JSON/SQL',
-      'Disattivazione rinnovo automatico in ogni momento senza penali',
+      'Generazione assistita, test ed esecuzione online nell’ambiente cloud ProdWare',
+      'I contenuti e i dati caricati restano tuoi (export gratuito e diritti GDPR)',
+      'Nessuna conversione automatica dei canoni in acquisto software (Art. 2.3)',
+      'Agevolazione fedeltà su acquisizione autonoma dopo 24 mesi continui (Art. 7)',
     ],
     ctaLabel: 'Attiva a 19,99 €/mese',
   },
   {
     id: 'prodintelligence-buyout',
-    name: 'Una Tantum & Cessione',
+    name: 'Acquisizione Autonoma & Cessione',
     billingType: 'onetime',
     monthlyPriceEur: null,
-    priceLabel: 'Una tantum',
-    billingSublabel: 'Modulo B / C · Opzione 1 o 2',
+    priceLabel: '> 100 €',
+    billingSublabel: 'Pagamento unico o rate · Allegato 3',
     summary:
-      'Acquisto diretto del software, licenza perpetua oppure sviluppo su misura con cessione integrale del codice sorgente (Opzione 1).',
+      'Accordo separato (Allegato 3 / Modulo B–C) per ottenere una copia autonoma e trasferibile del progetto con codice sorgente, a pagamento unico o rateizzato.',
     features: [
-      'Consegna codice sorgente e istruzioni di installazione (Opzione 1)',
-      'Collaudo formale entro 10 giorni lavorativi e garanzia 90 giorni',
-      'Componenti open source dichiarati con relative licenze',
-      'Zero canoni ricorrenti obbligatori dopo la consegna',
+      'Prezzo minimo commerciale > 100 € in base a complessità, test e deliverable',
+      'Scelta tra pagamento unico o piano rateizzato (canone 19,99 € distinto dalle rate)',
+      'Riduzione per abbonamenti continuativi di almeno 24 mesi secondo tariffario (Art. 7)',
+      'Consegna autonoma al saldo integrale con elenco componenti open source e terze',
     ],
-    ctaLabel: 'Richiedi preventivo una tantum',
+    ctaLabel: 'Richiedi acquisizione autonoma',
   },
   {
     id: 'custom-b2b',
@@ -735,33 +741,131 @@ export const REGULATORY_FRAMEWORK: RegulatoryCategory[] = [
   },
 ];
 
+export interface ProdIntelligenceClause {
+  code: string;
+  title: string;
+  scope: string;
+  summary: string;
+  keyPoints: string[];
+}
+
+export const PRODINTELLIGENCE_CONTRACT_CLAUSES: ProdIntelligenceClause[] = [
+  {
+    code: 'Art. 1–2',
+    title: 'Abbonamento Cloud (€ 19,99/mese) e Rinnovo',
+    scope: 'Versione 1.0 · Servizi Digitali',
+    summary:
+      'Accesso personale e non trasferibile alla piattaforma cloud ProdIntelligence. Il canone di 19,99 €/mese remunera il servizio online e non costituisce rata di acquisto né trasferimento automatico del codice sorgente.',
+    keyPoints: [
+      'Prezzo trasparente IVA inclusa per consumatori e prima data di rinnovo mostrata prima dell’ordine',
+      'Modifiche di prezzo comunicate su supporto durevole senza aumenti retroattivi (diritto di recesso B2C)',
+      'Disdetta mensile accessibile e non più onerosa della sottoscrizione (Art. 8.1)',
+    ],
+  },
+  {
+    code: 'Art. 3 & 5',
+    title: 'Limiti AI, Verifica Output e Contenuti Utente',
+    scope: 'AI Act · Proprietà Intellettuale',
+    summary:
+      'I risultati generati automaticamente possono contenere errori o vulnerabilità: l’utente deve testarli prima dell’uso produttivo, finanziario o sanitario. I contenuti caricati restano dell’utente e non addestrano modelli generali senza consenso separato.',
+    keyPoints: [
+      'Supervisione umana e verifica tecnica sempre richieste per impieghi ad alto impatto (Art. 3.3)',
+      'Netta separazione tra piattaforma proprietaria, dati utente, risultati generati e componenti di terzi (Art. 4.4)',
+      'Divieto di usi illeciti, malware o aggiramento delle misure di sicurezza (Art. 3.5)',
+    ],
+  },
+  {
+    code: 'Art. 6–7',
+    title: 'Acquisizione Autonoma (> 100 €) e Sconto 24 Mesi',
+    scope: 'Allegato 3 · Pagamento Unico o Rateale',
+    summary:
+      'Per ottenere il codice sorgente o una copia autonoma installabile occorre sottoscrivere l’Accordo Separato (Allegato 3), con prezzo minimo commerciale superiore a € 100 a pagamento unico o rateizzato.',
+    keyPoints: [
+      'Consegna autonoma e cessione/licenza avvengono al saldo integrale del prezzo (Art. 6.4)',
+      'In caso di rateizzazione, il canone cloud (€ 19,99/mese) resta distinto dalle rate finché attivo',
+      'Agevolazione dopo 24 mesi continui di abbonamento pagato secondo tabella pubblicata prima dell’adesione (Art. 7)',
+    ],
+  },
+  {
+    code: 'Art. 8–16',
+    title: 'Recesso Online 14 gg, GDPR e Foro Competente',
+    scope: 'Allegati 1 & 2 · D.Lgs. 206/2005',
+    summary:
+      'Per i consumatori si applicano le tutele inderogabili del Codice del Consumo (artt. 49–59 e 135-octies ss.) con pulsante visibile "Recedere dal contratto qui", recupero gratuito dei dati alla cessazione e foro del consumatore.',
+    keyPoints: [
+      'Recesso online immediato con conferma su supporto durevole entro 14 giorni (Art. 9.2)',
+      'Politica operativa accesso, backup, recupero ed esclusioni documentata in Allegato 1 e 2',
+      'Legge italiana e UE · Risoluzione stragiudiziale senza rinvio alla dismessa piattaforma ODR (Art. 15.4)',
+    ],
+  },
+];
+
+export interface CorporateDraftPoint {
+  article: string;
+  title: string;
+  detail: string;
+}
+
+export const CORPORATE_STATUTE_DRAFT = {
+  statusNote:
+    'Bozza societaria per revisione notarile (Versione preparatoria 14 dicembre 2026) — documento preparatorio non ancora sottoscritto, non autenticato e non depositato.',
+  points: [
+    {
+      article: 'Atto Art. 1–3',
+      title: 'ProdWare S.r.l. e Oggetto Sociale',
+      detail:
+        'Costituzione proposta di società a responsabilità limitata per sviluppo software, gestionali, fatturazione digitale, chatbot/AI, automazione, cloud e consulenza IT per B2B e B2C.',
+    },
+    {
+      article: 'Atto Art. 5–8 & All. A',
+      title: 'Soci, Capitale e Governance Proposta',
+      detail:
+        'Cinque soci fondatori indicati (Daniele Cetina, Lucas Quixada Pinheiro, Demetrio Toscano, Alessandro Caracciolo, Andrea Caracciolo). Capitale e quote da deliberare dal notaio; proposta di Amministratore Unico (D. Cetina) affiancato da Manager operativo (L. Quixada Pinheiro).',
+    },
+    {
+      article: 'Statuto Art. 8 & 15',
+      title: 'Prelazione Quote e Ruoli Aziendali',
+      detail:
+        'Diritto di prelazione tra soci entro 30 giorni (trasferimento a terzi entro 90 giorni). Le denominazioni interne (CEO, Manager, Team Member) non sostituiscono le cariche legali né presumono quote paritarie.',
+    },
+    {
+      article: 'Statuto Art. 21–24 & All. B',
+      title: 'Tutela IP ProdIntelligence e Trasparenza',
+      detail:
+        'Titolarità di ProdIntelligence e know-how disciplinata per iscritto; piena coerenza tra l’abbonamento cloud a € 19,99/mese e la separata acquisizione del codice; eventuale ricorso a finanziamenti soggetto a delibera espressa.',
+    },
+  ] as CorporateDraftPoint[],
+};
+
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Daniele Cetina',
-    role: 'CEO · Fondatore',
+    role: 'CEO · Fondatore (Amministratore proposto)',
     focus:
-      'Strategia commerciale, direzione generale, nuove opportunità di mercato, supervisione dei progetti e crescita del marchio.',
+      'Direzione strategica, rappresentanza proposta in sede di costituzione, nuove opportunità commerciali e supervisione dei progetti.',
   },
   {
     name: 'Lucas Quixada Pinheiro',
-    role: 'Manager',
+    role: 'Manager · Socio fondatore',
     focus:
-      'Coordinamento operativo e organizzativo: progetti, scadenze, monitoraggio delle attività e supporto alla direzione.',
+      'Coordinamento operativo con deleghe, limiti di spesa e rendicontazione su progetti, scadenze e supporto alla direzione (Art. 8 / Art. 15 Statuto).',
   },
   {
     name: 'Demetrio Toscano',
-    role: 'Designer',
+    role: 'Designer · Socio fondatore',
     focus:
-      'Attività organizzative e progettuali, identità aziendale. Ha realizzato il logo di ProdWare.',
+      'Attività organizzative, progettuali e identità visiva aziendale. Autore del logo ufficiale di ProdWare.',
   },
   {
     name: 'Dott. Alessandro Caracciolo',
-    role: 'Legale',
-    focus: 'Collabora alle iniziative progettuali e allo sviluppo delle attività di ProdWare.',
+    role: 'Legale · Socio fondatore',
+    focus:
+      'Supporto legale alle iniziative progettuali, allineamento normativo contrattuale e sviluppo societario di ProdWare.',
   },
   {
     name: 'Dott. Andrea Caracciolo',
-    role: 'Segretario',
-    focus: 'Collabora alle attività operative e progettuali.',
+    role: 'Segretario · Socio fondatore',
+    focus:
+      'Coordinamento amministrativo, documentazione societaria e supporto alle attività operative e progettuali.',
   },
 ];
